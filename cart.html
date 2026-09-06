@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart</title>
+
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h2 class="logo">Ai Hỏi</h2>
+
+        <div class="menu">
+            <a href="home.html">Home</a>
+            <a href="products.html">Our Products</a>
+            <a href="home.html#about">About Us</a>
+            <a href="home.html#contact">Contact</a>
+            <a href="login.html">Logout</a>
+            <a href="cart.html">🛒 Your Cart</a>
+        </div>
+    </nav>
+
+
+    <!-- GIỎ HÀNG -->
+    <section class="cart-container">
+
+        <h1>Your Cart</h1>
+
+        <!-- Sản phẩm sẽ hiện ở đây -->
+        <div id="cart-items"></div>
+
+        <!-- Tổng tiền -->
+        <h2 id="total">Total: 0đ</h2>
+
+        <!-- Nút xóa hết -->
+        <button class="clear-btn" onclick="clearCart()">
+            Clear Cart
+        </button>
+
+    </section>
+
+
+    <script>
+
+        // Lấy dữ liệu giỏ hàng
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+        // Hiển thị sản phẩm
+        function displayCart() {
+
+            let cartItems =
+                document.getElementById("cart-items");
+
+            let total = 0;
+
+            // Xóa nội dung cũ
+            cartItems.innerHTML = "";
+
+
+            // Nếu giỏ hàng trống
+            if (cart.length === 0) {
+
+                cartItems.innerHTML =
+                    "<p class='empty'>Your cart is empty!</p>";
+
+                document.getElementById("total").innerHTML =
+                    "Total: 0đ";
+
+                return;
+            }
+
+
+            // Hiển thị từng sản phẩm
+            cart.forEach(function(item, index) {
+
+                total += item.price;
+
+
+                cartItems.innerHTML += `
+                
+                    <div class="cart-item">
+
+                        <div class="item-info">
+
+                            <h3>${item.name}</h3>
+
+                            <p>
+                                ${item.price.toLocaleString()}đ
+                            </p>
+
+                        </div>
+
+
+                        <button onclick="removeItem(${index})">
+                            Remove
+                        </button>
+
+                    </div>
+
+                `;
+            });
+
+
+            // Hiển thị tổng tiền
+            document.getElementById("total").innerHTML =
+                "Total: " +
+                total.toLocaleString() +
+                "đ";
+        }
+
+
+        // Xóa 1 sản phẩm
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+        }
+
+
+        // Xóa toàn bộ giỏ hàng
+        function clearCart() {
+
+            cart = [];
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+        }
+
+
+        // Chạy khi mở trang
+        displayCart();
+
+    </script>
+
+</body>
+</html>

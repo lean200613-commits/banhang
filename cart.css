@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+
+/* NAVBAR */
+
+nav {
+    background-color: #ff7a00;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 60px;
+}
+
+.logo {
+    color: white;
+    margin: 0;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+
+/* GIỎ HÀNG */
+
+.cart-container {
+    width: 80%;
+    max-width: 800px;
+
+    margin: 50px auto;
+
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart-container h1 {
+    text-align: center;
+}
+
+
+/* MỖI SẢN PHẨM */
+
+.cart-item {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.item-info h3 {
+    margin: 0 0 8px;
+}
+
+.item-info p {
+    margin: 0;
+
+    color: #ff7a00;
+
+    font-weight: bold;
+}
+
+
+/* NÚT REMOVE */
+
+.cart-item button {
+    padding: 10px 15px;
+
+    background-color: #ff7a00;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* TỔNG TIỀN */
+
+#total {
+    text-align: right;
+
+    margin-top: 30px;
+
+    color: #ff7a00;
+}
+
+
+/* XÓA HẾT */
+
+.clear-btn {
+    padding: 12px 20px;
+
+    background-color: #333;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+/* GIỎ HÀNG TRỐNG */
+
+.empty {
+    text-align: center;
+
+    color: #777;
+
+    padding: 30px;
+}

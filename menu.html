@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Products</title>
+
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <h2 class="logo">Ai Hỏi</h2>
+
+        <div class="menu">
+            <a href="home.html">Home</a>
+            <a href="products.html">Our Products</a>
+            <a href="home.html#about">About Us</a>
+            <a href="home.html#contact">Contact</a>
+            <a href="login.html">Logout</a>
+            <a href="cart.html">🛒 Your Cart</a>
+        </div>
+
+    </nav>
+
+
+    <!-- TITLE -->
+    <section class="title">
+        <h1>Our Products</h1>
+        <p>Khám phá những món ăn thơm ngon của chúng tôi</p>
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="product-list">
+
+
+        <div class="product">
+            <img src="https://baoquocte.vn/stores/news_dataimages/2026/082026/14/07/ly-do-yen-mach-la-lua-chon-hang-dau-cho-bua-sang-lanh-manh-20260814071831.webp?rt=202608142045" alt="Yến mạch">
+
+            <h2>Yến mạch</h2>
+            <p>Yến mạch thơm ngon và bổ dưỡng.</p>
+            <h3>40.000đ</h3>
+
+            <button onclick="addToCart('Yến mạch', 40000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY2nn1AMn3MqyYtjkygrjSTJUUPOvigHc628dpu1aZGs8nMCnwv33VLBc&s=10">
+
+            <h2>Acai Bowl</h2>
+            <p>Acai kết hợp cùng trái cây tươi.</p>
+            <h3>55.000đ</h3>
+
+            <button onclick="addToCart('Acai Bowl', 55000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b" alt="Trái cây tươi">
+
+            <h2>Trái cây tươi</h2>
+            <p>Trái cây tươi ngon và đầy màu sắc.</p>
+            <h3>35.000đ</h3>
+
+            <button onclick="addToCart('Trái cây tươi', 35000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Salad">
+
+            <h2>Salad rau củ</h2>
+            <p>Salad tươi ngon với rau củ.</p>
+            <h3>45.000đ</h3>
+
+            <button onclick="addToCart('Salad rau củ', 45000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af" alt="Sandwich">
+
+            <h2>Sandwich</h2>
+            <p>Sandwich tiện lợi và thơm ngon.</p>
+            <h3>30.000đ</h3>
+
+            <button onclick="addToCart('Sandwich', 30000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554" alt="Soup">
+
+            <h2>Soup rau củ</h2>
+            <p>Soup nóng hổi và đầy dinh dưỡng.</p>
+            <h3>40.000đ</h3>
+
+            <button onclick="addToCart('Soup rau củ', 40000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625" alt="Smoothie">
+
+            <h2>Smoothie trái cây</h2>
+            <p>Thức uống mát lạnh từ trái cây.</p>
+            <h3>45.000đ</h3>
+
+            <button onclick="addToCart('Smoothie trái cây', 45000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307" alt="Bánh ngọt">
+
+            <h2>Bánh ngọt</h2>
+            <p>Bánh mềm thơm cho bữa ăn nhẹ.</p>
+            <h3>35.000đ</h3>
+
+            <button onclick="addToCart('Bánh ngọt', 35000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777" alt="Sữa chua">
+
+            <h2>Sữa chua trái cây</h2>
+            <p>Sữa chua kết hợp trái cây tươi.</p>
+            <h3>40.000đ</h3>
+
+            <button onclick="addToCart('Sữa chua trái cây', 40000)">
+                Add to Cart
+            </button>
+        </div>
+
+
+    </section>
+
+
+    <script>
+
+        function addToCart(name, price) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert(name + " đã được thêm vào giỏ hàng!");
+
+        }
+
+    </script>
+
+</body>
+</html>
